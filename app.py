@@ -2,9 +2,8 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-# Инициализация клиента с ключом из секретов Streamlit
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-MODEL = "gemini-2.5-flash"  # Быстрая и актуальная модель (можно заменить на gemini-2.5-pro)
+MODEL = "gemini-3.5-flash-lite"
 
 def ask_ai(system_prompt, user_prompt):
     response = client.models.generate_content(
